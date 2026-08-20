@@ -50,3 +50,306 @@ button:focus-visible {
 .text-balance {
   text-wrap: balance;
 }
+
+/* Page transition overlay */
+.page-transition {
+  position: fixed;
+  inset: 0;
+  background: #0B0D10;
+  z-index: 9999;
+  transform: translateY(100%);
+  pointer-events: none;
+}
+
+.page-transition.active {
+  transform: translateY(0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.page-transition.exit {
+  transform: translateY(-100%);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Smooth link hover effects */
+a {
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0B0D10;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #262B33;
+  border-radius: 4px;
+  border: 2px solid #0B0D10;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #5EEAD4;
+}
+
+/* Text selection gradient for headings */
+h1::selection,
+h2::selection,
+h3::selection {
+  background: linear-gradient(90deg, #5EEAD4, #FDBA74);
+  color: #0B0D10;
+}
+
+/* Reduced motion media query for animations */
+@media (prefers-reduced-motion: reduce) {
+  .motion-reduce {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* Focus visible for keyboard navigation */
+:focus-visible {
+  outline: 2px solid #5EEAD4;
+  outline-offset: 3px;
+}
+
+/* Smooth image loading */
+img {
+  content-visibility: auto;
+}
+
+/* Subtle text gradient for accent text */
+.text-gradient {
+  background: linear-gradient(90deg, #5EEAD4, #FDBA74);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Hover lift effect */
+.hover-lift {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-lift:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Staggered animation delays */
+.stagger-1 { transition-delay: 0.1s; }
+.stagger-2 { transition-delay: 0.2s; }
+.stagger-3 { transition-delay: 0.3s; }
+.stagger-4 { transition-delay: 0.4s; }
+.stagger-5 { transition-delay: 0.5s; }
+.stagger-6 { transition-delay: 0.6s; }
+
+/* Decoder Text Animation - hamishw.com style */
+.decoder-text {
+  display: inline-block;
+  position: relative;
+  font-family: var(--font-display), Georgia, serif;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.decoder-text__visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.decoder-text__content {
+  display: inline-flex;
+  white-space: nowrap;
+}
+
+.decoder-text__char {
+  display: inline-block;
+  will-change: transform, opacity;
+}
+
+.decoder-text__char--glyph {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.9em;
+  opacity: 0.8;
+}
+
+.decoder-text__char--value {
+  font-family: var(--font-display), Georgia, serif;
+}
+
+.decoder-text--hero .decoder-text__char {
+  font-size: inherit;
+}
+
+/* Divider Animation - hamishw.com style */
+.divider {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+}
+
+.divider__line,
+.divider__notch {
+  background: currentColor;
+  transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.divider__line {
+  width: 0%;
+  height: var(--line-height, 2px);
+}
+
+.divider__notch {
+  width: 0px;
+  height: var(--notch-height, 8px);
+  border-radius: 4px;
+}
+
+.divider-horizontal {
+  transform-origin: left center;
+}
+
+/* Image Reveal Animation - hamishw.com style */
+.image-reveal {
+  position: relative;
+}
+
+.image-reveal__wrapper {
+  position: relative;
+  border-radius: var(--radius-xl, 1rem);
+  overflow: hidden;
+}
+
+.image-reveal__placeholder {
+  will-change: opacity, filter, transform;
+}
+
+.image-reveal__image {
+  will-change: opacity, filter, transform;
+}
+
+.image-reveal__loader {
+  position: relative;
+  overflow: hidden;
+}
+
+.image-reveal__loader > div {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+.image-reveal__katakana {
+  font-family: var(--font-mono), monospace;
+  color: var(--accent, #5EEAD4);
+}
+
+/* Scroll Progress Indicator */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 2px;
+  background: linear-gradient(90deg, var(--accent, #5EEAD4), var(--accent2, #FDBA74));
+  z-index: 9999;
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+}
+
+/* Katakana decorative text */
+.katakana-text {
+  font-family: var(--font-mono), monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  opacity: 0.15;
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* Word-by-word reveal */
+.word-reveal {
+  display: inline-block;
+  overflow: hidden;
+}
+
+.word-reveal .word {
+  display: inline-block;
+  transform: translateY(100%);
+  transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.word-reveal.active .word {
+  transform: translateY(0);
+}
+
+/* Smooth reveal on scroll */
+.reveal-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s cubic-bezier(0.16, 1, 0.3, 1), transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.reveal-on-scroll.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Magnetic hover effect */
+.magnetic {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* Text gradient animation */
+.text-gradient-animate {
+  background: linear-gradient(90deg, var(--accent, #5EEAD4), var(--accent2, #FDBA74), var(--accent, #5EEAD4));
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradient-shift 3s ease infinite;
+}
+
+@keyframes gradient-shift {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .decoder-text__char {
+    transition: none !important;
+    animation: none !important;
+  }
+  
+  .divider__line,
+  .divider__notch {
+    transition: none !important;
+  }
+  
+  .image-reveal__placeholder,
+  .image-reveal__image {
+    transition: none !important;
+  }
+  
+  .reveal-on-scroll {
+    transition: none !important;
+    opacity: 1;
+    transform: none;
+  }
+}

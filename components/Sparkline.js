@@ -18,15 +18,6 @@ export default function Sparkline({ className = "" }) {
       preserveAspectRatio="none"
       aria-hidden="true"
     >
-      <motion.path
-        d={PATH}
-        stroke="url(#sparkline-gradient)"
-        strokeWidth="2"
-        strokeLinecap="round"
-        initial={reduce ? { pathLength: 1, opacity: 0.9 } : { pathLength: 0, opacity: 0 }}
-        animate={{ pathLength: 1, opacity: 0.9 }}
-        transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
-      />
       <defs>
         <linearGradient id="sparkline-gradient" x1="0" y1="0" x2="1180" y2="0" gradientUnits="userSpaceOnUse">
           <stop offset="0%" stopColor="#5EEAD4" stopOpacity="0" />
@@ -34,7 +25,34 @@ export default function Sparkline({ className = "" }) {
           <stop offset="55%" stopColor="#FDBA74" />
           <stop offset="100%" stopColor="#5EEAD4" stopOpacity="0.4" />
         </linearGradient>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+          <feMerge>
+            <feMergeNode in="coloredBlur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
+        </filter>
       </defs>
+      <motion.path
+        d={PATH}
+        stroke="url(#sparkline-gradient)"
+        strokeWidth="2"
+        strokeLinecap="round"
+        filter="url(#glow)"
+        initial={reduce ? { pathLength: 1, opacity: 0.9 } : { pathLength: 0, opacity: 0 }}
+        animate={{ pathLength: 1, opacity: 0.9 }}
+        transition={{ duration: 2.2, ease: [0.16, 1, 0.3, 1], delay: 0.3 }}
+      />
+      <motion.circle
+        cx={1180}
+        cy={65}
+        r={4}
+        fill="url(#sparkline-gradient)"
+        filter="url(#glow)"
+        initial={reduce ? { opacity: 0.9, scale: 1 } : { opacity: 0, scale: 0 }}
+        animate={{ opacity: 0.9, scale: 1 }}
+        transition={{ duration: 0.5, ease: [0.16, 1, 0.3, 1], delay: 2.5 }}
+      />
     </svg>
   );
 }

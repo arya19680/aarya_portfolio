@@ -28,10 +28,13 @@ export const metadata = {
   description: `Portfolio of ${site.name} — ${site.roleLong.toLowerCase()} focused on clean data, clear dashboards, and reports people actually trust.`,
 };
 
+import ScrollProgress from "@/components/ScrollProgress";
+
 export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body className="bg-ink text-fg font-body antialiased selection:bg-accent selection:text-ink">
+        <ScrollProgress />
         {children}
       </body>
     </html>
